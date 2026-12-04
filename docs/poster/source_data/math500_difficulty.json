@@ -1,0 +1,16 @@
+{
+  "description": "MATH-500 greedy exact-match counts by dataset difficulty level; original stored grading labels.",
+  "sources": {
+    "base_grpo": "outputs/rl_1p5b_study/checkpoint_benchmarks_20261106/summary.json",
+    "dr_grpo_128": "outputs/rl_1p5b_study/drgrpo_lr_20261115/external/evaluations/dr_grpo_lr3e-06/math500/greedy/dr_grpo/shard_*.jsonl",
+    "rft": "outputs/rl_1p5b_study/sft_study_20261115/evaluations/rft_full/math500/greedy/sft/shard_*.jsonl"
+  },
+  "rows": [
+    {"level": 1, "n": 43, "correct": [11, 31, 37, 37, 39]},
+    {"level": 2, "n": 90, "correct": [37, 63, 77, 76, 76]},
+    {"level": 3, "n": 105, "correct": [37, 75, 88, 86, 86]},
+    {"level": 4, "n": 128, "correct": [49, 85, 85, 83, 88]},
+    {"level": 5, "n": 134, "correct": [40, 55, 57, 57, 63]}
+  ],
+  "correct_order": ["base", "rft", "grpo128", "dr_grpo128_lr3e-6", "grpo512"]
+}

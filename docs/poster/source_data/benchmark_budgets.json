@@ -1,0 +1,214 @@
+{
+  "temperature": 0.7,
+  "selection": "fixed prefix, plurality, earliest tied answer, first fallback for empty answers",
+  "runs": [
+    {
+      "key": "base_math500_original_sampled",
+      "n": 500,
+      "greedy_accuracy": 0.348,
+      "greedy_mean_tokens": 1664.582,
+      "budgets": {
+        "2": {
+          "accuracy": 0.328,
+          "token_ratio": 1.7288568541531748
+        },
+        "4": {
+          "accuracy": 0.428,
+          "token_ratio": 3.4352107616206347
+        },
+        "8": {
+          "accuracy": 0.58,
+          "token_ratio": 6.84266200163164
+        }
+      },
+      "source_sha256": {
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_math500_original_sampled/sampled/baseline/shard_0.jsonl": "fd47fa8728bfc6e64d97b2e414230e1acf08b0e9f6678a4c014a89ed5f3baa71",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_math500_original_sampled/sampled/baseline/shard_0_config.json": "2bf021fe8ff64176bc431ef88e8ff9aa6df5113fb33ce5b4b845f1da0cdb0c11",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_math500_original_sampled/sampled/baseline/shard_1.jsonl": "4e06d2ab3762f202283ef8376a6dc8c0c4d104155e9420a0e39a2f55627b02eb",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_math500_original_sampled/sampled/baseline/shard_1_config.json": "5c0d36ff30d3b6ce552e58c09510403a868375b7b1833a9013c6984a9daf89c7",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_math500_original_sampled/sampled/baseline/shard_2.jsonl": "54faf11de6bcd0ab433473c492141290c3edf3ae356977907a9f20844057948a",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_math500_original_sampled/sampled/baseline/shard_2_config.json": "f87075455a04fc8ea693330332080e52450e359817a6e453c3baf1d868f140ba",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_math500_original_sampled/sampled/baseline/shard_3.jsonl": "50ab4ffdd09fd17ba4383fd3d8816c0a43e9c3cd01562b167939d986ccef5399",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_math500_original_sampled/sampled/baseline/shard_3_config.json": "a30b12665e43dc0811b5dc08b5e6e81e6095fcc5b7b59c1a1e32d2c8b17e52d1",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_math500_original_sampled/sampled/baseline/shard_4.jsonl": "fbe26d8c65bd070b9ff7d9f9d733a04e394b0eaaac4077dfbbde0b930ebad07d",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_math500_original_sampled/sampled/baseline/shard_4_config.json": "2e8b293469a54fcb7403a1cdc2b9606e2bd77f7fc07a73cb6aff43c1ee9e4e5a",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_math500_original_sampled/sampled/baseline/shard_5.jsonl": "a4e49439508d3c388ff5ddf43c7175cd1671f408bb1aa04695d7ada5855abe1d",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_math500_original_sampled/sampled/baseline/shard_5_config.json": "d00e82bc69c121674da101cd221142abb1c86d9df09f4af360cb013373ac2b88",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_math500_original_sampled/sampled/baseline/shard_6.jsonl": "3d6285768a7388b9334e37e703e4d9f16a82f0017f800ce1bc9afe64cd73f1b9",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_math500_original_sampled/sampled/baseline/shard_6_config.json": "3c2b53b7335f5cb86eac617507cdc6c45bae3c813b774a4f3b9f45a27d623400",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_math500_original_sampled/sampled/baseline/shard_7.jsonl": "ef3bbc0ae3ea62a09e21fae971ca91cd18189e52ccc5230de5aa6ddaba2e2f34",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_math500_original_sampled/sampled/baseline/shard_7_config.json": "77204069257253ba4a24e148749077cd0422e71fb096dd876f0346952d3ee56b",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_math500_original_sampled/sampled/baseline/shard_8.jsonl": "2e004370249f8520cbbd13cdcc4c90b224d0ca5337d37da144bdb984396efce5",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_math500_original_sampled/sampled/baseline/shard_8_config.json": "2a69eb5528a94652e61b154c359f8a600cd16cd13d362cf7c4b01f5ff1023c49",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_math500_original_sampled/sampled/baseline/shard_9.jsonl": "f3566c0fa114d9247eddeaafaeb205e1c1f2de57e167c3534763eb261b0b4904",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_math500_original_sampled/sampled/baseline/shard_9_config.json": "b26f3be517d842737fc6855ae2dcfa53da6aefbd113b7807ce6e3d06401e67f9",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_math500_original_sampled/sampled/baseline/shard_10.jsonl": "6f21c3add390a0d1900c266008d4e1fe289aa3936bd045df6c597a54f5ad5f4a",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_math500_original_sampled/sampled/baseline/shard_10_config.json": "7633719b4215b5ea29ba51e3efceabd0fb14255d67c878bf3685ef7a9ac1ad2a",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_math500_original_sampled/sampled/baseline/shard_11.jsonl": "0c9b0d4d57a9118d0fcda23263e4cbbe3529961c15b43c7b40a00eecf626eeaa",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_math500_original_sampled/sampled/baseline/shard_11_config.json": "9b69e7e50a684329ac41c34f6ed324c802f7b26c9e721b2cbb4c7640cee8b378",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_math500_original_sampled/sampled/baseline/shard_12.jsonl": "5404c1297fee8b4fbe7c2e7ec6f6b3ee225fc271b1d8da0a066588190c00eeb5",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_math500_original_sampled/sampled/baseline/shard_12_config.json": "9177337207395755217ad3a34b61766cbadfcfe4129489d77f26019771cb8887",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_math500_original_sampled/sampled/baseline/shard_13.jsonl": "d675543244ea889905d88c39cb244693f5166cf5ff06332d792f372b05228047",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_math500_original_sampled/sampled/baseline/shard_13_config.json": "3a5aece2de72e7862242b10b782bb2c43d1339c06d8a3183c00e6e085270a7ab",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_math500_original_sampled/sampled/baseline/shard_14.jsonl": "b3ba858f9b70512e98c5bd9912b02e5797f32962618c25d1a24b38765a930e91",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_math500_original_sampled/sampled/baseline/shard_14_config.json": "da0282cd95d1f20fc0840af832a282539c039bf8ea3da503cca68b47011587ee",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_math500_original_sampled/sampled/baseline/shard_15.jsonl": "9c98ef026dda7d86c1ba723068035df86bc4c2eb69dca4f2c0d9908ae2292ce5",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_math500_original_sampled/sampled/baseline/shard_15_config.json": "5c756be6f46d63a17c382e091c4b6e69563a32b9134d954fb6347ddb0cac3e0c",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_math500_original_sampled/sampled/baseline/shard_16.jsonl": "569053bc554089255df7c8fe860ad2a0041cc1f55af14622498ebc72b1eeba13",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_math500_original_sampled/sampled/baseline/shard_16_config.json": "81ed85227deaaf0dacf224b261b2a1974275ff2fabfd206a424f6bc7a662f015",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_math500_original_sampled/sampled/baseline/shard_17.jsonl": "07c9c5ca132f602c60e482350e94ed4b20be0a3fac5cabb8dc5ad1c1a444f0da",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_math500_original_sampled/sampled/baseline/shard_17_config.json": "488fe2aba4c1bc5ce3149ba6808ed0a29505a9f5f468f7909e3e7f8bc71b8550",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_math500_original_sampled/sampled/baseline/shard_18.jsonl": "df3f2649dcaf2a17f673efed5e2309d585c433ea0f44db8e3e7da47fdcc745b2",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_math500_original_sampled/sampled/baseline/shard_18_config.json": "bc2ef7dfe1ea0afe117182f45af9d8f72cd80ca2e264e8e645b256361e35c9da",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_math500_original_sampled/sampled/baseline/shard_19.jsonl": "6138bd0611761829ba12e47aed557128412823e2829a8f5de720e0fe8dc23a06",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_math500_original_sampled/sampled/baseline/shard_19_config.json": "f84fac9dae92d0f9497d1956b31dcfc963cd3f2ec6120f15b27d5d24468f43a3",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_math500_original_sampled/sampled/baseline/shard_20.jsonl": "a09eab96a0ead8e071691c5a41b6bb80ca1413b127c241e880b3981ca3f0edec",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_math500_original_sampled/sampled/baseline/shard_20_config.json": "394108fe4adc25988ee8751945df898b792021a08929f9c216239c521b30a163",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_math500_original_sampled/sampled/baseline/shard_21.jsonl": "f02d6f848636d3d11fb5c307166ab03b82baaead643764b0ea04a5bbefea9459",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_math500_original_sampled/sampled/baseline/shard_21_config.json": "da6fb2f12361d828ee1a43e7f39e0715a8aac0fc630d37f9163ef5c8c2b0d3c3",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_math500_original_sampled/sampled/baseline/shard_22.jsonl": "164123efe8875a3b680c1aee58162dca1d3a97ed6926648cda63ae41077323a8",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_math500_original_sampled/sampled/baseline/shard_22_config.json": "104ec9b2c9c3faf8acbd20e59b3eb10e6bf0cb7ae149664ce2c7d3485ae6d366",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_math500_original_sampled/sampled/baseline/shard_23.jsonl": "7a023070d430b5705e222f67984a6b41f2bd77be9938cdabd568fcfdcbaf3ea2",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_math500_original_sampled/sampled/baseline/shard_23_config.json": "c302b85ba554bb10d06e601a27c6252eca0679546e5474c91029761b8e201225",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_math500_original_sampled/sampled/baseline/shard_24.jsonl": "d665239fa9ed63239e1f704433a36ad2d7b49c3bf893bfd383b37acf47657b21",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_math500_original_sampled/sampled/baseline/shard_24_config.json": "dafac4bc77381ecf6b9b41ba80b597cad42fbfad98ed58b6874dc9c6b0cd6e0c"
+      }
+    },
+    {
+      "key": "base_gsm8k100_original_sampled",
+      "n": 100,
+      "greedy_accuracy": 0.38,
+      "greedy_mean_tokens": 1746.7,
+      "budgets": {
+        "2": {
+          "accuracy": 0.37,
+          "token_ratio": 1.4369325012881433
+        },
+        "4": {
+          "accuracy": 0.48,
+          "token_ratio": 2.8648193736760748
+        },
+        "8": {
+          "accuracy": 0.61,
+          "token_ratio": 5.801202267132306
+        }
+      },
+      "source_sha256": {
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_gsm8k100_original_sampled/sampled/baseline/shard_0.jsonl": "78a65eec51bab07a0febc26df818eb1b5d45b44aff6429a63c73206894d9d7b5",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_gsm8k100_original_sampled/sampled/baseline/shard_0_config.json": "3a6bfeaa289f11809e5567515e816ac9563f85c07c28f69640adf8519f1a1fdd",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_gsm8k100_original_sampled/sampled/baseline/shard_1.jsonl": "c0f43fae6af5a35906758bad0100b7a5329e9f6f42622a254d7b4f50eb1114f5",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_gsm8k100_original_sampled/sampled/baseline/shard_1_config.json": "cefa80338aa08b7d8e853a70bf3285e25afa0a46308127535e65364302553ba1",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_gsm8k100_original_sampled/sampled/baseline/shard_2.jsonl": "14e3c10260b812bbfbe971a43483c19223867f45a37f54880102e0deef74145c",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_gsm8k100_original_sampled/sampled/baseline/shard_2_config.json": "c68e9bc1fd91266360abbacbe0d7a6aab33f151205d1e54a0f27d5fdc4daa5ce",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_gsm8k100_original_sampled/sampled/baseline/shard_3.jsonl": "69b71bfe6b6fe9137e50dadd5f29c61162b134b4a319a021a79f609e0de3e02e",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_gsm8k100_original_sampled/sampled/baseline/shard_3_config.json": "d9b20da7eaa61c5cd97ba9b9da4a164973565b8b9a5a20aacc4a81fc10f96a2e",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_gsm8k100_original_sampled/sampled/baseline/shard_4.jsonl": "43ee36229fb09bd9d6554a9308944e4ef1f8a5cc9ae4e3d99e2801d16106ad0c",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/base_gsm8k100_original_sampled/sampled/baseline/shard_4_config.json": "aaf9e5c4db04a8386b72184ef748f5b13c97919abc48ca37d8437e0fe51dd9cd"
+      }
+    },
+    {
+      "key": "step512_math500_original_sampled",
+      "n": 500,
+      "greedy_accuracy": 0.704,
+      "greedy_mean_tokens": 626.122,
+      "budgets": {
+        "2": {
+          "accuracy": 0.666,
+          "token_ratio": 1.8989462117606475
+        },
+        "4": {
+          "accuracy": 0.72,
+          "token_ratio": 3.8692906494261505
+        },
+        "8": {
+          "accuracy": 0.754,
+          "token_ratio": 7.89454770795468
+        }
+      },
+      "source_sha256": {
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_math500_original_sampled/sampled/grpo/shard_0.jsonl": "bb6316715a1677ccbce3e03317e8573ae40a83501286c990d080b0770eda45e9",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_math500_original_sampled/sampled/grpo/shard_0_config.json": "6a6abda5b7f9262b2fb1daffa47037c14cb46d12df13f5d620e57dd4e6f3c010",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_math500_original_sampled/sampled/grpo/shard_1.jsonl": "4af5d42755e1a88cc2ed8ac302d72be63c1495fdc09a3a163e0e8821123a11b1",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_math500_original_sampled/sampled/grpo/shard_1_config.json": "5234e91f3da163a23f6e91b9ae294bed6d391171816183f3e0bec666956afba2",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_math500_original_sampled/sampled/grpo/shard_2.jsonl": "638b24afdef48e37b164167e6205cf702b80236a53a78d8c69ce49dd2df50573",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_math500_original_sampled/sampled/grpo/shard_2_config.json": "ee78eea08ed18f06e0c9f349deefe32e0c1ddcb74b084342ea5264304f95b4d4",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_math500_original_sampled/sampled/grpo/shard_3.jsonl": "1fc66bf809a9e878df4f70c8bbf93e0edb166b182b4917bfe67c6fd0863a0657",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_math500_original_sampled/sampled/grpo/shard_3_config.json": "135f61a1b42fc02f99fe3fa0eb949ff37376e2a191a62ade42553a58c27cebf6",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_math500_original_sampled/sampled/grpo/shard_4.jsonl": "14fc9a69a1f3c739748e70be3fb67bf6a4c6afea4cd1312217547b370c767aee",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_math500_original_sampled/sampled/grpo/shard_4_config.json": "b939683e81665ba9d8d719f144cdb884b18dee3c1009890913da429eeb8c19c7",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_math500_original_sampled/sampled/grpo/shard_5.jsonl": "7f4ffb7b82b482ac011cdf57e2a95a1e1f5db93f47bc4be5efd1f51ec9fd873d",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_math500_original_sampled/sampled/grpo/shard_5_config.json": "b45555879d6a9ce2af5b4599f9235f8f30e1b578d3cf13b6620c4fe26a566a47",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_math500_original_sampled/sampled/grpo/shard_6.jsonl": "45184d63f9fefb3035e1f7803c09be298f1336960753c7d7084b6ec7c14ce959",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_math500_original_sampled/sampled/grpo/shard_6_config.json": "7c51ad1be2a0552075e3abf20c1ace20b7cde1902b0858460b75e77670f5baaa",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_math500_original_sampled/sampled/grpo/shard_7.jsonl": "1da57ce14c2d54ce1360d7a61e7bddb3ee75a15d2fd483bd74b1007fe80d12b0",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_math500_original_sampled/sampled/grpo/shard_7_config.json": "c12f449988c8c32d454e740089e7d1a8729797da0472e03af15b4744c182a3bc",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_math500_original_sampled/sampled/grpo/shard_8.jsonl": "578eea6ec2b9884d3acbb8cebc94f6f9fcfb81468b3989e2c0dc1099aab04958",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_math500_original_sampled/sampled/grpo/shard_8_config.json": "a4f5daabe4726d63b7a0874621f4098a363d9a391e39e863baae423e775d737b",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_math500_original_sampled/sampled/grpo/shard_9.jsonl": "8586745f76dc57a7a2586074360afb03b40c49523f08aed61775ba2ce0d3ebbd",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_math500_original_sampled/sampled/grpo/shard_9_config.json": "9d33ec87e6889baedd52e51193b240fa240de5750acbf499afdcbe4629904058",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_math500_original_sampled/sampled/grpo/shard_10.jsonl": "803b2508900c1fa66a932ebe7597dbae37b9886beff9e0862b94fff165bc23fe",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_math500_original_sampled/sampled/grpo/shard_10_config.json": "1412c73952871069a3d823b52e68ecc5a2cd827be75258928d4de52720752e55",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_math500_original_sampled/sampled/grpo/shard_11.jsonl": "0514092ea259543ac7091248038ecccd8ce345c5b9a0474d8704ae4b63e5bf74",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_math500_original_sampled/sampled/grpo/shard_11_config.json": "1f4d7f780b529ffa892c0e01245b9f75d739564b2916c52ba05aeeed7724b969",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_math500_original_sampled/sampled/grpo/shard_12.jsonl": "98b7cc1c2c5ed298153ee947a1d1292774cce185cc59f5ef54e9464f73c5d20f",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_math500_original_sampled/sampled/grpo/shard_12_config.json": "beb4177dfca96634cfcf9e65ff1c1c0337e7c52f9a24648b1007a975da1e3c51",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_math500_original_sampled/sampled/grpo/shard_13.jsonl": "e62ec0a12f9a84b8404b99745a4c8a36f10e1633e9fa08c6dba05fd3b758803b",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_math500_original_sampled/sampled/grpo/shard_13_config.json": "a819e726cbed979d410810f52a90c7a61d67066ee87e6fa185561b0012e859a0",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_math500_original_sampled/sampled/grpo/shard_14.jsonl": "db66c5deb0c886f65d9bcefab52c50e623bc783d766379410eb1e3867a0366d4",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_math500_original_sampled/sampled/grpo/shard_14_config.json": "140ba0c6ee778b957d0ec2a0e132ccc8db9c25334c4bcd1ffd185e00249ece94",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_math500_original_sampled/sampled/grpo/shard_15.jsonl": "026e8dcaf92736e2fbe0ae04d52976e13145b011d7207aefcff6587fd0b95a51",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_math500_original_sampled/sampled/grpo/shard_15_config.json": "12341039f3c464e783c45a941a29fe5d8247bf67c8d8e9963fe10cd4711f1c03",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_math500_original_sampled/sampled/grpo/shard_16.jsonl": "4d46f7b77dc7034d769a86726e446c0712ed35dd5023a86e399f5d163e95d686",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_math500_original_sampled/sampled/grpo/shard_16_config.json": "21d63b74201099eb75ac461fd11b1ea0ce78eba228fc3feb1638ecce939cead3",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_math500_original_sampled/sampled/grpo/shard_17.jsonl": "e9797f5be49b516f1965cec4a859fcfcd43fa982ab27d7226bef39572ba5f0a4",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_math500_original_sampled/sampled/grpo/shard_17_config.json": "81ee98f95c98f86e316dd4dd513f65ae0975d2b8c33e04a7c6061349f699b3e8",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_math500_original_sampled/sampled/grpo/shard_18.jsonl": "f29e92ed32ee95053a502e547899938c1076cd325a3ec3d6d759dfa92014edd4",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_math500_original_sampled/sampled/grpo/shard_18_config.json": "d6dafb642c6fa60a3fc2a7013b5c2ef449de1cc04f8e4c8e6cbee4c29e8343f7",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_math500_original_sampled/sampled/grpo/shard_19.jsonl": "3a330397a440affad832ab0bc643c89f6cbd9f1563e628b6fe3d780b18db5cd7",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_math500_original_sampled/sampled/grpo/shard_19_config.json": "7f6592839147b745027894637485d7c4b0fad0a233650534ee2ffa72c0321107",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_math500_original_sampled/sampled/grpo/shard_20.jsonl": "24635a798d46a5d1055ddb29b7abb7382b0c4f05e2f40b06f6298b4e3557e981",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_math500_original_sampled/sampled/grpo/shard_20_config.json": "a07e03af635e5c052d5549f7085be253a0fdd447ffebde7f0179c90c1151d791",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_math500_original_sampled/sampled/grpo/shard_21.jsonl": "90c8a2ec76941ffff889d4e696cc9acba219d1f58e9f841b913514a7ee700a1f",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_math500_original_sampled/sampled/grpo/shard_21_config.json": "f3f0e75c1a957193d8b5ff4199243172e1823510ede94bcfcb3c4e4fda0bfc00",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_math500_original_sampled/sampled/grpo/shard_22.jsonl": "dd09e8a200799c56416ea6bb9341982073b76a60b12b47d3e42679d0ac9f51db",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_math500_original_sampled/sampled/grpo/shard_22_config.json": "54b94396c25afba80ad1f5e53f10bc9f7a2453825d98af23dd2719cdcb7d3353",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_math500_original_sampled/sampled/grpo/shard_23.jsonl": "05196a2acac0500cedb4c775bcb2a62005ff5ce7b7e7f404aaff1761effccc45",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_math500_original_sampled/sampled/grpo/shard_23_config.json": "9bc82f73a63203428b49de40148d39237914bdf641d3205603d66794f411c8ed",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_math500_original_sampled/sampled/grpo/shard_24.jsonl": "52a94fde5f232513b8a5bdc1b8efa741edf43cbaf6d56f9ec46acc01f714071e",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_math500_original_sampled/sampled/grpo/shard_24_config.json": "3982146db68f5e4d09585d49577a5239ac6f81a69dad589d93d8ed0097b09e2b"
+      }
+    },
+    {
+      "key": "step512_gsm8k100_original_sampled",
+      "n": 100,
+      "greedy_accuracy": 0.85,
+      "greedy_mean_tokens": 331.65,
+      "budgets": {
+        "2": {
+          "accuracy": 0.82,
+          "token_ratio": 2.110085933966531
+        },
+        "4": {
+          "accuracy": 0.84,
+          "token_ratio": 4.218362731795568
+        },
+        "8": {
+          "accuracy": 0.88,
+          "token_ratio": 8.43066485753053
+        }
+      },
+      "source_sha256": {
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_gsm8k100_original_sampled/sampled/grpo/shard_0.jsonl": "dfabd52a804b0f8eee4bf8995121c403a19b4c0594ee0768c4bbf02471a59ee5",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_gsm8k100_original_sampled/sampled/grpo/shard_0_config.json": "f1fd0e2cf2d73d471522adfd17fb00ce13c7e29a45daf5f1143edb39e5bfe14d",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_gsm8k100_original_sampled/sampled/grpo/shard_1.jsonl": "5cca9524e91a4b2b7e0cd53fb96fe1641e6ba4066e4c94d64804492d48dda3b1",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_gsm8k100_original_sampled/sampled/grpo/shard_1_config.json": "be4a28cc37a91813a4b54cea65b1793b06fa29aed8f25e845a3c59dc33a5607e",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_gsm8k100_original_sampled/sampled/grpo/shard_2.jsonl": "c455590601a98fbb703abfde88cc3f75e36f171d49968c3ff5629dffbc1f66bb",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_gsm8k100_original_sampled/sampled/grpo/shard_2_config.json": "7e0b7095dddbd2309ad89129c37cc571b76ffdbe211b267eca013d26449754f0",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_gsm8k100_original_sampled/sampled/grpo/shard_3.jsonl": "f886efaca50e2c487b6678de410416496642fd0c1bfdfdb57bc7b7f9179ce6c8",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_gsm8k100_original_sampled/sampled/grpo/shard_3_config.json": "a883666e80c36eb189cf414a0257b6174bbcecb3d8391459c07c847b90c92b11",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_gsm8k100_original_sampled/sampled/grpo/shard_4.jsonl": "48b163770ffde69edd04f4156f3aaa0a9084da7109f856052bb88f5c7f8a0f98",
+        "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/checkpoint_followup_20261115/step512_gsm8k100_original_sampled/sampled/grpo/shard_4_config.json": "de15ae2c0aa4984028b5c99a51eadc0f90334c1a72ad3c27534da1fc5a852fc8"
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+rule,k,accuracy,n
+first,1,0.75375,100
+first,2,0.75375,100
+first,4,0.75375,100
+first,8,0.75375,100
+majority_first,1,0.75375,100
+majority_first,2,0.75375,100
+majority_first,4,0.7902500000000002,100
+majority_first,8,0.825,100
+plurality,1,0.75375,100
+plurality,2,0.75375,100
+plurality,4,0.8266428571428571,100
+plurality,8,0.85125,100

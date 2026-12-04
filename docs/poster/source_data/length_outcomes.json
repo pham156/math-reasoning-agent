@@ -1,0 +1,32 @@
+{
+  "tokenizer": "/scratch/gilbreth/pham156/math-reasoning-agent/models/Qwen2.5-Math-1.5B/tokenizer.json",
+  "threshold_tokens": 1000,
+  "updates": [
+    113,
+    128
+  ],
+  "runs": {
+    "grpo": {
+      "n": 256,
+      "source": "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/grpo_lr_upper_20261016/runs/grpo_lr3e-06/rollouts.jsonl",
+      "source_sha256": "94b87e6a50089915965fae4b9d717bf880c422cf5bb050dd28309221962daf7a",
+      "counts": {
+        "short_correct": 160,
+        "short_wrong": 50,
+        "long_correct": 7,
+        "long_wrong": 39
+      }
+    },
+    "dr_grpo": {
+      "n": 256,
+      "source": "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/rl_1p5b_study/drgrpo_lr_20261115/runs/dr_grpo_lr3e-06/rollouts.jsonl",
+      "source_sha256": "fce67c45ed6f3ea1a0bb7ed05cc2f3f5e0457766b1080ac3045bbe191a71567a",
+      "counts": {
+        "short_correct": 166,
+        "short_wrong": 54,
+        "long_correct": 9,
+        "long_wrong": 27
+      }
+    }
+  }
+}

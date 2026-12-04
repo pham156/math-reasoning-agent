@@ -1,0 +1,9 @@
+{
+  "source": "Tri Vo's shared last-quarter response-length table",
+  "learning_rate": 3e-6,
+  "cap_threshold_tokens": 2995,
+  "rows": [
+    ["GRPO", "63.1%", "577.8 / 505", "11.8% / 49.2%", "1318.8 / 979", "28.0% / 18.5% / 15.3%"],
+    ["Dr. GRPO", "62.1%", "532.9 / 472", "16.0% / 54.4%", "993.9 / 840", "13.4% / 5.7% / 4.1%"]
+  ]
+}
