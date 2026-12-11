@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{MATH-500 greedy accuracy (\%) by dataset difficulty level. RL columns at 128 updates use LR $3\cdot10^{-6}$; Dr.\ is Dr.~GRPO. Levels are dataset labels, not measured complexity.}
+\label{tab:difficulty}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Level & $n$ & Base & RFT & GRPO 128 & Dr.\ 128 & GRPO 512\\
+\midrule
+1 & 43 & 25.6 & 72.1 & 86.0 & 86.0 & 90.7\\
+2 & 90 & 41.1 & 70.0 & 85.6 & 84.4 & 84.4\\
+3 & 105 & 35.2 & 71.4 & 83.8 & 81.9 & 81.9\\
+4 & 128 & 38.3 & 66.4 & 66.4 & 64.8 & 68.8\\
+5 & 134 & 29.9 & 41.0 & 42.5 & 42.5 & 47.0\\
+\bottomrule
+\end{tabular}
+\end{table}

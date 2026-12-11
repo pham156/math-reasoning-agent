@@ -1,0 +1,13 @@
+{
+  "description": "Dev300 greedy accuracy (%) at 128 updates; matched GRPO and Dr. GRPO learning-rate controls.",
+  "sources": [
+    "outputs/rl_1p5b_study/lr_tuning_20261014/summary.json",
+    "outputs/rl_1p5b_study/grpo_lr_upper_20261016/summary.json",
+    "outputs/rl_1p5b_study/drgrpo_lr_20261115/summary.json"
+  ],
+  "rates": ["2e-7", "5e-7", "1e-6", "2e-6", "3e-6"],
+  "rows": [
+    ["GRPO", "49.3", "61.7", "72.3", "70.0", "75.0"],
+    ["Dr. GRPO", "51.0", "63.3", "68.3", "71.3", "68.7"]
+  ]
+}

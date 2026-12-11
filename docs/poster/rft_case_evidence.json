@@ -1,0 +1,26 @@
+{
+  "policy": "rft_full",
+  "source_archive": "/scratch/gilbreth/pham156/math-reasoning-agent/outputs/problem_case_studies/evidence.json",
+  "source_sha256": "9e6915d1d8eca25e5181593aefe37a36600649cf34eda130f24cd017b5ea8a0e",
+  "selection": "Same two illustrative held-out MATH cases already shown; no selection by RFT correctness",
+  "cases": [
+    {
+      "source_index": 1475,
+      "answer": "8",
+      "correct": false,
+      "generated_tokens": 3000,
+      "truncated": true,
+      "quotes": ["p(x) = x^2 + 2x + 5", "\\boxed{8}"],
+      "interpretation": "RFT selects the wrong-sign quadratic factor, returns 8 rather than 4, and then repeats text to the completion cap. Generated code is not evidence of executed tools."
+    },
+    {
+      "source_index": 7254,
+      "answer": "\\frac{9}{34}",
+      "correct": true,
+      "generated_tokens": 3000,
+      "truncated": true,
+      "quotes": ["favorable_ways = combination(6, 1) * combination(6, 1) * combination(6, 1)", "\\boxed{\\frac{9}{34}}"],
+      "interpretation": "RFT uses the correct counting setup and returns 9/34, but continues repeating text to the completion cap."
+    }
+  ]
+}

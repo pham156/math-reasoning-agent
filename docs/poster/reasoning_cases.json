@@ -1,0 +1,104 @@
+[
+  {
+    "source_index": 1475,
+    "title": "Longer RL finds a short polynomial-elimination strategy",
+    "mechanism": "Training-duration improvement",
+    "policies": [
+      "base",
+      "grpo",
+      "sft",
+      "lr3",
+      "step512"
+    ],
+    "expected": {
+      "base": false,
+      "grpo": false,
+      "sft": false,
+      "lr3": false,
+      "step512": true
+    },
+    "reference_reasoning": "If the quartics are $F$ and $G$, their common monic quadratic divides $3F-G=14(x^2-2x+5)$, so it must be $p(x)=x^2-2x+5$ and $p(1)=4$. Direct multiplication verifies that this quadratic divides both originals.",
+    "analysis": "The baseline and original GRPO repeatedly seek common roots without reaching an answer. Their text ends with a function-call-limit message, but no external tool execution is established. Higher-LR GRPO chooses the wrong sign in the quadratic factor; SFT asserts an invalid factorization. At the same LR after 512 updates, GRPO eliminates the quartic term with a linear combination and gets 4.",
+    "interpretation": "This is a substantive strategy difference in matched saved greedy outputs: root hunting is replaced by degree reduction. It is an illustrative improvement, not proof that longer training consistently produces better strategies.",
+    "evidence": [
+      {
+        "policy": "lr3",
+        "quote": "The polynomial \\( p(x) = x^2 + 2x + 5 \\) is a factor of both"
+      },
+      {
+        "policy": "sft",
+        "quote": "(x^2 + 5x + 5)(x^2 - 4x + 2)"
+      },
+      {
+        "policy": "step512",
+        "quote": "h(x) = 14(x^2 - 2x + 5)"
+      }
+    ],
+    "problem": "Let $p(x) = x^2 + bx + c,$ where $b$ and $c$ are integers.  If $p(x)$ is factor of both $x^4 + 6x^2 + 25$ and $3x^4 + 4x^ 2+ 28x + 5,$ what is $p(1)$?",
+    "type": "Intermediate Algebra",
+    "level": "Level 4",
+    "reference_answer": "4",
+    "rft_observation": {
+      "source_index": 1475,
+      "answer": "8",
+      "correct": false,
+      "generated_tokens": 3000,
+      "truncated": true,
+      "quotes": [
+        "p(x) = x^2 + 2x + 5",
+        "\\boxed{8}"
+      ],
+      "interpretation": "RFT selects the wrong-sign quadratic factor, returns 8 rather than 4, and then repeats text to the completion cap. Generated code is not evidence of executed tools."
+    }
+  },
+  {
+    "source_index": 7254,
+    "title": "Longer training keeps the probability setup but loses the answer",
+    "mechanism": "Training-duration regression and output contamination",
+    "policies": [
+      "base",
+      "grpo",
+      "sft",
+      "lr3",
+      "step512"
+    ],
+    "expected": {
+      "grpo": true,
+      "lr3": true,
+      "step512": false
+    },
+    "reference_reasoning": "The favorable choices number $6^3=216$, and the total is $\\binom{18}{3}=816$. The probability is $216/816=9/34$, not $1/4$.",
+    "analysis": "The 128-update higher-LR policy returns 9/34. The 512-update policy still describes the correct numerator and denominator, but its generated output and final prose replace the answer by 0.25 and 1/4. Its stored extracted answer is a literal probability placeholder from an earlier code string, adding an extraction problem to the wrong stated result.",
+    "interpretation": "This is a regression in carrying a correct setup to an exact committed answer, not a failure to identify the sampling space. It counterbalances the polynomial improvement under longer training.",
+    "evidence": [
+      {
+        "policy": "lr3",
+        "quote": "\\boxed{\\frac{9}{34}}"
+      },
+      {
+        "policy": "step512",
+        "quote": "probability = favorable_ways / total_ways"
+      },
+      {
+        "policy": "step512",
+        "quote": "\\boxed{\\frac{1}{4}}"
+      }
+    ],
+    "problem": "I have a drawer with 6 forks, 6 spoons, and 6 knives in it. If I reach in and randomly remove three pieces of silverware, what is the probability that I get one fork, one spoon, and one knife?",
+    "type": "Counting & Probability",
+    "level": "Level 4",
+    "reference_answer": "\\frac{9}{34}",
+    "rft_observation": {
+      "source_index": 7254,
+      "answer": "\\frac{9}{34}",
+      "correct": true,
+      "generated_tokens": 3000,
+      "truncated": true,
+      "quotes": [
+        "favorable_ways = combination(6, 1) * combination(6, 1) * combination(6, 1)",
+        "\\boxed{\\frac{9}{34}}"
+      ],
+      "interpretation": "RFT uses the correct counting setup and returns 9/34, but continues repeating text to the completion cap."
+    }
+  }
+]

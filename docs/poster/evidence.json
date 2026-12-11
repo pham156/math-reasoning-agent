@@ -1,0 +1,103 @@
+{
+  "snapshot_date": "2026-12-01",
+  "size_mm": [
+    1189,
+    841
+  ],
+  "sections": 7,
+  "source_exports": {
+    "docs/poster/source_data/evidence.json": "30da745ad7010d8494b303cdd54f688e9010ef6c7750da1d6d2db2e1a3498fab",
+    "docs/poster/source_data/plotted_data.csv": "31be7cfc73834bcedf4a640fcb0b019dd48a3bf905aefad33d40e5c1eab49bcb",
+    "docs/poster/source_data/selection_budget_t07.csv": "6320d6b564fae7e223daaa30c1fe302984b5df5e8aa671dee12f11aabd89ed27",
+    "docs/poster/source_data/benchmark_budgets.json": "05aec84f101c75e86a30799ff7e09d567efe470b772827366de391dd23366b18",
+    "docs/poster/source_data/temperature_plurality.csv": "6e44be28407544a95b033070e3306b2dd227c4615139b49dc84594e1328f8116",
+    "docs/poster/assets/PU-H-Full-RGB.png": "c06cd20e6d0e6fdf5d5e7359898104669774914bbbc5169fe6eb244f8bed6aa8",
+    "docs/problem_case_studies/case_summaries.json": "951ba7e470dcf4356fd4b4fd1452fb35cb70c8f8549c84a6cc0faf742563d926",
+    "docs/poster/rft_case_evidence.json": "88e9136f629f8bfa3c644bcd9e7b194e9ca1efe683f1095e63b4cbe7416607fc"
+  },
+  "cost_definition": "Output tokens relative to each benchmark/policy's own greedy output-token cost; not input tokens, runtime or FLOPs",
+  "new_experiments": false,
+  "inference_cost_points": [
+    {
+      "benchmark": "MATH-500",
+      "policy": "No RL",
+      "n": 500,
+      "mode": "Greedy",
+      "accuracy_percent": 34.8,
+      "relative_output_tokens": 1.0
+    },
+    {
+      "benchmark": "MATH-500",
+      "policy": "No RL",
+      "n": 500,
+      "mode": "Plurality (8)",
+      "accuracy_percent": 57.99999999999999,
+      "relative_output_tokens": 6.84266200163164
+    },
+    {
+      "benchmark": "GSM8K-100",
+      "policy": "No RL",
+      "n": 100,
+      "mode": "Greedy",
+      "accuracy_percent": 38.0,
+      "relative_output_tokens": 1.0
+    },
+    {
+      "benchmark": "GSM8K-100",
+      "policy": "No RL",
+      "n": 100,
+      "mode": "Plurality (8)",
+      "accuracy_percent": 61.0,
+      "relative_output_tokens": 5.801202267132306
+    },
+    {
+      "benchmark": "MATH-500",
+      "policy": "GRPO 512",
+      "n": 500,
+      "mode": "Greedy",
+      "accuracy_percent": 70.39999999999999,
+      "relative_output_tokens": 1.0
+    },
+    {
+      "benchmark": "MATH-500",
+      "policy": "GRPO 512",
+      "n": 500,
+      "mode": "Plurality (8)",
+      "accuracy_percent": 75.4,
+      "relative_output_tokens": 7.89454770795468
+    },
+    {
+      "benchmark": "GSM8K-100",
+      "policy": "GRPO 512",
+      "n": 100,
+      "mode": "Greedy",
+      "accuracy_percent": 85.0,
+      "relative_output_tokens": 1.0
+    },
+    {
+      "benchmark": "GSM8K-100",
+      "policy": "GRPO 512",
+      "n": 100,
+      "mode": "Plurality (8)",
+      "accuracy_percent": 88.0,
+      "relative_output_tokens": 8.43066485753053
+    }
+  ],
+  "reasoning_cases": {
+    "source_indices": [
+      1475,
+      7254
+    ],
+    "selection": "Illustrative matched 128/512 greedy outputs; paraphrases, not prevalence estimates"
+  },
+  "rft_case_evidence": {
+    "source_archive_sha256": "9e6915d1d8eca25e5181593aefe37a36600649cf34eda130f24cd017b5ea8a0e",
+    "archive_checked": true
+  },
+  "restored_plots": [
+    "method_reward",
+    "method_completions/mean_length",
+    "extended_loss",
+    "extended_entropy"
+  ]
+}
