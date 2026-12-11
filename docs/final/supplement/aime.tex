@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\caption{AIME 2025 and 2026 (30 problems each): greedy accuracy, sampled mean@8 and oracle pass@8 (\%), tuned GRPO at LR $3\cdot10^{-6}$. One problem is 3.3 points of a year or 1.7 points pooled.}
+\label{tab:aime}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Policy & 2025 & 2026 & Pooled & Mean@8 & Pass@8\\
+\midrule
+No RL & 0.0 & 6.7 & 3.3 & 1.67 & 10.0\\
+GRPO 128 & 0.0 & 10.0 & 5.0 & 3.75 & 15.0\\
+GRPO 256 & 3.3 & 10.0 & 6.7 & 4.17 & 15.0\\
+GRPO 512 & 3.3 & 10.0 & 6.7 & 4.58 & 18.3\\
+\bottomrule
+\end{tabular}
+\end{table}

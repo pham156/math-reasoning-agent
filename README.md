@@ -8,7 +8,7 @@ Controlled post-training experiments on Qwen2.5-Math-1.5B: GRPO, Dr. GRPO, a DAP
 |---|---|---|
 | Midterm update | [Two-page IEEE report](docs/midterm/midterm_update.pdf) | [LaTeX](docs/midterm/main.tex) |
 | Completed-results atlas | [All completed comparisons](docs/results_compendium/completed_results.pdf) | [LaTeX](docs/results_compendium/main.tex) |
-| Final report draft | [IEEE draft](docs/final/final_report.pdf) | [LaTeX](docs/final/main.tex) |
+| Final report | [IEEE report](docs/final/final_report.pdf) | [LaTeX](docs/final/main.tex) |
 | A0 poster draft | [Poster PDF](docs/poster/research_poster.pdf) | [SVG](docs/poster/research_poster.svg), [preview](docs/poster/research_poster.png) |
 | Poster presentation | [Speaking script](docs/poster/presentation_script.md) | [Plotted data](docs/poster/plotted_data.csv), [evidence](docs/poster/evidence.json) |
 | Problem-level analysis | Included in the results atlas, pages 30--32 | [Supporting case annotations](docs/problem_case_studies/annotations.json) |

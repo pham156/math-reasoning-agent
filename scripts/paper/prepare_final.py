@@ -330,15 +330,15 @@ def main():
     for name, (headers, rows) in tables.items():
         (generated / f"{name}.tex").write_text(table(headers, rows, CAPTIONS[name], name, name in ("methods", "duration", "rates", "exploration")))
     if data["latest"]:
-        rows = [[r["benchmark"], r["model"].replace("_", "\\_"), str(r["n"]), pct(r["accuracy"]), f"{r['avg_generated_tokens']:.0f}", f"{r['avg_runtime']:.1f}", str(r["truncated"])] for r in data["latest"]["runs"]]
-        (generated / "latest_benchmarks.tex").write_text(table(["Benchmark", "Checkpoint", "n", "Accuracy", "Tokens", "Seconds", "Truncated"], rows, "Completed greedy external evaluation at LR $3\\cdot10^{-6}$, 3000-token cap; step 256 reconstructed with matching rollout and training-metric prefixes. Runtime is observed mean per problem, not a hardware-controlled speed benchmark.", "latest", True))
+        rows = [[{"math500": "MATH-500", "gsm8k100": "GSM8K-100"}.get(r["benchmark"], r["benchmark"]), {"base_no_rl": "No RL", "step128": "128", "step256": "256", "step512": "512"}.get(r["model"], r["model"].replace("_", "\\_")), str(r["n"]), pct(r["accuracy"]), f"{r['avg_generated_tokens']:.0f}", f"{r['avg_runtime']:.1f}", str(r["truncated"])] for r in data["latest"]["runs"]]
+        (generated / "latest_benchmarks.tex").write_text(table(["Benchmark", "Updates", "n", "Accuracy", "Tokens", "Seconds", "Truncated"], rows, "Completed greedy external evaluation at LR $3\\cdot10^{-6}$, 3000-token cap; step 256 reconstructed with matching rollout and training-metric prefixes. Runtime is observed mean per problem, not a hardware-controlled speed benchmark.", "latest", True))
     else:
         (generated / "latest_benchmarks.tex").write_text("\\paragraph{Pending checkpoint benchmarks.} External evaluations of the LR $3\\cdot10^{-6}$ checkpoints at128,256 and512 updates are queued. No results from those jobs are reported in this draft. The rotated256 checkpoint is being reconstructed with rollout-prefix and training-metric checks before evaluation.\n")
     inference = load_inference_evidence(project_root() / "results/checkpoint_ablations_20261113", sources)
     if inference:
         extra = inference_tables(inference["runs"])
-        captions = {"inference_budget": "Greedy answer accuracy (\\%) on the same 100 development problems, varying only the completion cap. These are diagnostic100 scores, not dev300 or external benchmark accuracy.",
-                    "inference_temperature": "Completed inference-only ablations on 100 fixed development problems: eight responses per problem, cap3000. Accuracy, majority rate and pass@8 are percentages. Group tokens count all eight completions, including fallback cases; no verifier or oracle selection."}
+        captions = {"inference_budget": "Greedy answer accuracy (\\%) on the same 100 development problems, varying only the completion cap. These are 100-problem diagnostic scores, not dev 300 or external benchmark accuracy.",
+                    "inference_temperature": "Completed inference-only ablations on 100 fixed development problems: eight responses per problem, cap 3000. Accuracy, majority rate and pass@8 are percentages. Group tokens count all eight completions, including fallback cases; no verifier or oracle selection."}
         for name, (headers, rows) in extra.items():
             (generated / f"{name}.tex").write_text(table(headers, rows, captions[name], name, name == "inference_temperature"))
         tables.update(extra)
@@ -347,10 +347,10 @@ def main():
     sources.update(followup["sources"])
     followup_path = generated / "followup_evidence.json"
     sources[str(followup_path)] = {"path": str(followup_path), "sha256": hashlib.sha256(followup_path.read_bytes()).hexdigest()}
-    captions = {"prompt_sensitivity": "System-instruction sensitivity: greedy accuracy (\\%) on the same 100 development questions, cap3000. Only wording changes; original controls are reused.",
+    captions = {"prompt_sensitivity": "System-instruction sensitivity: greedy accuracy (\\%) on the same 100 development questions, cap 3000. Only wording changes; original controls are reused.",
                 "selection_rules": "Retrospective development selection at $T=0.4$, eight candidates. Accuracy (\\%) averages uniformly over candidate order, including winning-group representatives and fallback/ties; it is not the original fixed-order consensus result. Oracle@8 is a scoring upper bound, never a selector.",
                 "external_selection": "Complete external consensus conditions only: frozen $T=0.7$, eight responses, cap3000, original prompts, fixed-order strict majority with first-candidate fallback. Tokens $\\times$ is total completion-token cost relative to each policy's greedy control. The incomplete step512 MATH-500 consensus condition is excluded.",
-                "candidate_budget": "Candidate-budget control: checkpoint256, $T=0.4$, same 100 development questions. Accuracy (\\%) averages all subsets and uniform candidate order. No extra model generation or independent replications are implied.",
+                "candidate_budget": "Candidate-budget control: 256-update checkpoint, $T=0.4$, same 100 development questions. Accuracy (\\%) averages all subsets and uniform candidate order. No extra model generation or independent replications are implied.",
                 "answer_diversity": "Mean normalized final-answer entropy in nats on the fixed 100 development questions. This is answer diversity, not token-policy entropy; temperatures are discrete measured conditions."}
     extra = followup_tables(followup)
     for name, (headers, rows) in extra.items():

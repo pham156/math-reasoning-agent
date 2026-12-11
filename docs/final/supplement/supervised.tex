@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\centering
+\caption{Supervised controls versus RL, greedy accuracy (\%). SFT imitates human MATH reference solutions; RFT imitates the base model's own verified responses. Full SFT and RFT use three passes at LR $5\cdot10^{-6}$ with a cosine schedule; RL rows use LR $3\cdot10^{-6}$. AIME pools 2025 and 2026 (60 problems). Truncated counts MATH-500 completions reaching the 3000-token cap. Training compute is not matched across rows.}
+\label{tab:supervised}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Method & Dev300 & MATH-500 & GSM8K-100 & AIME-60 & MATH tokens & MATH truncated\\
+\midrule
+No RL & 45.0 & 34.8 & 38.0 & 3.3 & 1665 & 209\\
+Original SFT (1 epoch, LR $10^{-5}$) & 40.3 & 47.8 & 70.0 & 1.7 & 876 & 121\\
+Full SFT (3 passes) & 43.7 & 46.2 & 70.0 & 0.0 & 2207 & 353\\
+Full RFT (3 passes) & 70.7 & 61.8 & 72.0 & 8.3 & 2733 & 434\\
+GRPO, 128 updates & 75.0 & 68.8 & 74.0 & 5.0 & 665 & 14\\
+Dr.~GRPO, 128 updates & 68.7 & 67.8 & 80.0 & 5.0 & 670 & 13\\
+GRPO, 512 updates & 69.0 & 70.4 & 85.0 & 6.7 & 626 & 20\\
+\bottomrule
+\end{tabular}
+\end{table*}
