@@ -1,0 +1,244 @@
+\documentclass[9.5pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=0.5in,top=0.45in,bottom=0.45in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{caption}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+
+% Poster-matched palette
+\definecolor{purduegold}{HTML}{9A7B2C}
+\definecolor{purduebg}{HTML}{F5F1E6}
+\definecolor{grpoblue}{HTML}{1565C0}
+\definecolor{grpofill}{HTML}{EEF5FB}
+\definecolor{drgreen}{HTML}{2E7D32}
+\definecolor{drfill}{HTML}{EFF7F0}
+\definecolor{neutralgray}{HTML}{F6F7F8}
+\definecolor{bordergray}{HTML}{CFD5DB}
+\definecolor{stripebg}{HTML}{FAFAFA}
+\definecolor{mutedtext}{HTML}{4A5568}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist[itemize]{leftmargin=1.2em, itemsep=1.5pt, topsep=1.5pt}
+\captionsetup{font=small, skip=3pt}
+
+\newcommand{\sectionbanner}[2]{%
+  \vspace{4pt}%
+  \noindent\colorbox{black}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \textcolor{purduegold}{\textbf{\small #1}}\hspace{0.5em}\textcolor{white}{\textbf{\small #2}}%
+  }}\par\vspace{3pt}%
+}
+
+\begin{document}
+\pagestyle{empty}
+
+% ==================== PAGE 1 ====================
+\begin{tcolorbox}[colback=purduebg,colframe=purduegold,boxrule=0.9pt,arc=2pt,left=9pt,right=9pt,top=5pt,bottom=5pt]
+  {\large\bfseries GRPO vs.\ Dr.\ GRPO: Objective Differences, REINFORCE Motivation, and Trace-Length Ablation\par}
+  \vspace{2pt}
+  {\footnotesize\color{mutedtext}
+  Tuan Minh Pham, Tri Vo, Yahor Lechanka \;\textbar\; Purdue University, CS 557 \;\textbar\;
+  Companion Ablation to \textit{research\_poster.pdf} (\texttt{Qwen2.5-Math-1.5B} base, MATH Levels 3--5)}
+\end{tcolorbox}
+
+\sectionbanner{01}{Algorithmic Differences: GRPO vs.\ Dr.\ GRPO}
+
+Both GRPO~[1] and Dr.\ GRPO~[2] perform online verifiable-reward RL: they sample candidate completions per problem, grade final answers, and optimize a clipped token-level policy objective. As illustrated in Figure~\ref{fig:flow}, they differ in \textbf{two places}: (1)~whether advantages are divided by the group reward standard deviation, and (2)~whether token losses are normalized by each response's length or by a fixed maximum-length constant.
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize,
+  box/.style={draw=bordergray, rounded corners=2pt, align=left, inner sep=4.5pt, line width=0.6pt},
+  shared/.style={box, fill=neutralgray, text width=12.4cm},
+  grpo/.style={box, fill=grpofill, draw=grpoblue!50, text width=5.9cm},
+  dr/.style={box, fill=drfill, draw=drgreen!50, text width=5.9cm},
+  arr/.style={-{Stealth[length=4pt]}, draw=mutedtext, line width=0.6pt}
+]
+  \node[shared] (top) {\textbf{\color{grpoblue}ONLINE RL: Sample \& Grade with Current Policy}\\
+    Sample $G=4$ completions per prompt $q$;\; assign binary outcome reward $r_i \in \{0,1\}$;\; compute group mean $\bar{r} = \frac{1}{G}\sum_i r_i$ and SD $\sigma_r$.};
+
+  \node[grpo, anchor=north, xshift=-3.25cm, yshift=-0.25cm] (g1) at (top.south) {\textbf{GRPO}\\
+    $A_i \leftarrow \dfrac{r_i - \bar{r}}{\sigma_r + \varepsilon}$ \quad ($\varepsilon$: numerical stabilizer)};
+
+  \node[dr, anchor=north, xshift=3.25cm, yshift=-0.25cm] (d1) at (top.south) {\textbf{Dr.\ GRPO}\\
+    $A_i \leftarrow r_i - \bar{r}$ \quad (No reward-SD division)};
+
+  \node[shared, anchor=north, yshift=-1.45cm] (mid) at (top.south) {\textbf{CLIPPED TOKEN OBJECTIVE (Shared)}\\
+    $\rho_{it} \leftarrow \dfrac{\pi_\theta(o_{it}\mid q, o_{i,<t})}{\pi_{\text{old}}(o_{it}\mid q, o_{i,<t})}$,\qquad
+    $u_{it} \leftarrow \min\!\big[\rho_{it} A_i,\; \operatorname{clip}(\rho_{it},\, 0.8,\, 1.2) A_i\big]$};
+
+  \node[grpo, anchor=north, xshift=-3.25cm, yshift=-0.25cm] (g2) at (mid.south) {\textbf{MEAN PER RESPONSE}\\
+    $\mathcal{L}_{\text{GRPO}} \leftarrow -\dfrac{1}{G}\displaystyle\sum_{i=1}^{G} \mathbf{\dfrac{1}{L_i}} \sum_{t=1}^{L_i} u_{it}$};
+
+  \node[dr, anchor=north, xshift=3.25cm, yshift=-0.25cm] (d2) at (mid.south) {\textbf{FIXED MAX LENGTH}\\
+    $\mathcal{L}_{\text{Dr.\ GRPO}} \leftarrow -\dfrac{1}{G \mathbf{L_{\max}}}\displaystyle\sum_{i=1}^{G} \sum_{t=1}^{L_i} u_{it}$};
+
+  \draw[arr] (top.south -| g1.north) -- (g1.north);
+  \draw[arr] (top.south -| d1.north) -- (d1.north);
+  \draw[arr] (g1.south) -- (mid.north -| g1.south);
+  \draw[arr] (d1.south) -- (mid.north -| d1.south);
+  \draw[arr] (mid.south -| g2.north) -- (g2.north);
+  \draw[arr] (mid.south -| d2.north) -- (d2.north);
+\end{tikzpicture}
+\vspace{-3pt}
+\caption{Controlled structural differences between GRPO and Dr.\ GRPO ($L_{\max}=3000$, $G=4$, $\text{KL }\beta=0$).}
+\label{fig:flow}
+\end{figure}
+
+\sectionbanner{02}{Motivation from the Dr.\ GRPO Paper (Eq.\ 2 vs.\ Eq.\ 3)}
+
+In Liu \emph{et al.}~[2] (Sec.~3.1--3.2), reinforcement learning over rule-based verifiers drops the KL penalty ($\beta = 0$) and starts from the token-level clipped PPO objective (Figure~\ref{fig:eqs}, top; Eq.~2 of~[2]). Replacing the learned critic with group-relative outcomes gives GRPO (Figure~\ref{fig:eqs}, bottom; Eq.~3 of~[2]), which introduces \textbf{two optimization biases} highlighted in red:
+
+\begin{figure}[h!]
+\centering
+\vspace{-4pt}
+\begin{tcolorbox}[colback=white,colframe=bordergray,boxrule=0.6pt,arc=2pt,left=4pt,right=4pt,top=2pt,bottom=2pt]
+  \centering
+  \includegraphics[width=0.58\linewidth]{PPO.png}\\[2pt]
+  \rule{0.85\linewidth}{0.35pt}\\[2pt]
+  \includegraphics[width=0.72\linewidth]{GRPO.png}
+\end{tcolorbox}
+\vspace{-5pt}
+\caption{Original equations from Liu \emph{et al.}~[2]: PPO objective (Eq.~2, top) vs.\ GRPO objective (Eq.~3, bottom), with GRPO's response-length ($1/|\mathbf{o}_i|$) and question-difficulty ($\operatorname{std}(R)$) bias terms highlighted in red.}
+\label{fig:eqs}
+\end{figure}
+
+\vspace{-6pt}
+\noindent\begin{minipage}[t]{0.49\linewidth}
+\begin{tcolorbox}[colback=drfill,colframe=drgreen!55,boxrule=0.7pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,title={\footnotesize\textbf{Bias 1: Response-Level Length Bias ($1/|\mathbf{o}_i|$)}}]
+\footnotesize
+\begin{itemize}
+  \item \textbf{Positive advantages ($\hat{A}_{i,t} > 0$, correct):} Dividing by $|\mathbf{o}_i|$ assigns larger gradient updates to shorter responses, pushing the policy to favor brevity on correct answers.
+  \item \textbf{Negative advantages ($\hat{A}_{i,t} < 0$, wrong):} Longer wrong responses are penalized \emph{less} due to their larger $|\mathbf{o}_i|$, causing the policy to prefer lengthier trajectories among incorrect ones.
+\end{itemize}
+\end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\begin{tcolorbox}[colback=grpofill,colframe=grpoblue!55,boxrule=0.7pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,title={\footnotesize\textbf{Bias 2: Question-Level Difficulty Bias ($\operatorname{std}(R)$)}}]
+\footnotesize
+\begin{itemize}
+  \item \textbf{Skewed prompt weighting:} Dividing centered returns by per-question $\operatorname{std}(\{R(\mathbf{q},\mathbf{o}_1),\dots,R(\mathbf{q},\mathbf{o}_G)\})$ gives higher weight to prompts with lower reward variance (too easy or too hard, almost all $1$ or $0$).
+  \item \textbf{Dr.\ GRPO fix (Sec.~3.2 of~[2]):} Removing $1/|\mathbf{o}_i|$ (using constant $L_{\max}$) and $\operatorname{std}(R)$ recovers the unbiased PPO objective (Eq.~2) with an unbiased group-mean baseline.
+\end{itemize}
+\end{tcolorbox}
+\end{minipage}
+
+\newpage
+
+% ==================== PAGE 2 ====================
+\sectionbanner{03}{Empirical Trace-Length Ablation: Training Rollouts}
+
+We evaluate whether Dr.\ GRPO mitigates GRPO's length bias across matched learning-rate runs ($G=4$, $512$ MATH train Level 3--5 problems, $128$ updates) using the last-quarter rollout window (updates 97--128, $n=512$ per arm; Table~\ref{tab:train_lastq}).
+
+\begin{table}[h!]
+\centering
+\caption{Training Rollouts --- Last Quarter (Updates 97--128, $n=512$ per arm).}
+\label{tab:train_lastq}
+\scriptsize
+\setlength{\tabcolsep}{4.8pt}
+\rowcolors{2}{stripebg}{white}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\rowcolor{purduebg}
+\textbf{Run (Last Quarter)} & \textbf{Acc} & \textbf{Correct mean / med} & \textbf{Correct $<$300 / $<$500} & \textbf{Wrong mean / med} & \textbf{Wrong $\ge$1500 / $\ge$2500 / cap ($\ge$2995)} \\
+\midrule
+GRPO \texttt{5e-7}     & 32.8\% & 657.1 / 550 & 12.5\% / 44.6\% & 1,313.2 / 1,046 & 35.8\% / 20.6\% / 17.2\% \\
+Dr.\ GRPO \texttt{5e-7} & 34.0\% & 667.0 / 508 & 13.2\% / 46.6\% & 1,189.9 / 932   & 29.0\% / 16.0\% / 11.2\% \\
+GRPO \texttt{2e-6}     & 57.2\% & 547.7 / 487 & 14.7\% / 53.2\% & 1,127.4 / 892   & 21.9\% / 10.5\% / 8.2\% \\
+Dr.\ GRPO \texttt{2e-6} & 54.9\% & 556.4 / 490 & 13.2\% / 51.6\% & 1,091.1 / 878   & 19.9\% / 9.1\% / 7.4\% \\
+GRPO \texttt{3e-6}     & 63.1\% & 577.8 / 505 & 11.8\% / 49.2\% & \textbf{1,318.8} / 979 & 28.0\% / 18.5\% / 15.3\% \\
+Dr.\ GRPO \texttt{3e-6} & 62.1\% & 532.9 / 472 & 16.0\% / 54.4\% & \textbf{993.9} / 840   & \textbf{13.4\% / 5.7\% / 4.1\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\sectionbanner{04}{Held-Out Evaluations \& Synthesis}
+
+\begin{table}[h!]
+\centering
+\caption{Held-Out Evaluations across Dev100 sampled ($T=1.0$), Dev300 greedy, and MATH-500 greedy.}
+\label{tab:evals}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\rowcolors{2}{stripebg}{white}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\rowcolor{purduebg}
+\textbf{Eval Cohort} & \textbf{Acc} & \textbf{Correct mean / med} & \textbf{Correct $<$300 / $<$500} & \textbf{Wrong mean / med} & \textbf{Wrong $\ge$1500 / $\ge$2500 / trunc} \\
+\midrule
+Base Dev100 sampled ($n=800$)    & 29.4\% & 661.0 / 538 & 11.1\% / 45.5\% & 1,232.6 / 889 & 31.9\% / 19.5\% / 14.3\% \\
+GRPO \texttt{1e-6} Dev100 sampled & 55.0\% & 575.7 / 508 & 12.5\% / 48.4\% & 1,282.0 / 940 & 29.2\% / 18.3\% / 14.7\% \\
+Dr.\ GRPO \texttt{1e-6} Dev100 sampled & 52.6\% & 573.4 / 503 & 15.9\% / 49.6\% & 1,136.7 / 842 & 24.8\% / 12.7\% / 9.5\% \\
+GRPO \texttt{3e-6} Dev300 greedy  & 75.0\% & 585.3 / 505 & 11.1\% / 49.8\% & 1,131.4 / 826 & 17.3\% / 10.7\% / 10.7\% \\
+Dr.\ GRPO \texttt{3e-6} Dev300 greedy & 68.7\% & 549.1 / 470 & 13.6\% / 54.9\% & 1,058.2 / 818 & 21.3\% / 9.6\% / 8.5\% \\
+GRPO \texttt{3e-6} MATH-500 (step 128) & 68.8\% & 546.9 / 484 & 15.4\% / 53.8\% & 925.9 / 682 & 14.1\% / 8.3\% / 8.3\% \\
+Dr.\ GRPO \texttt{3e-6} MATH-500 (step 128) & 67.8\% & 519.7 / 478 & 16.8\% / 54.0\% & 987.8 / 717 & 16.8\% / 9.3\% / 8.1\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\vspace{4pt}
+\noindent\begin{minipage}[c]{0.47\linewidth}
+\begin{tikzpicture}
+\begin{axis}[
+  ybar=3pt,
+  bar width=9pt,
+  width=\linewidth,
+  height=3.65cm,
+  ymin=0, ymax=42,
+  ylabel={\scriptsize Share of traces (\%)},
+  title={\scriptsize\textbf{Wrong Tails vs.\ Short Correct (\%)}},
+  title style={yshift=-4pt},
+  symbolic x coords={W$\ge$1500, W cap, C$<$300, D100 W trunc, D100 C$<$300},
+  xtick=data,
+  x tick label style={font=\tiny, rotate=14, anchor=east},
+  yticklabel style={font=\scriptsize},
+  legend style={at={(0.98,0.97)}, anchor=north east, legend columns=2, font=\scriptsize, draw=none, fill=none},
+  nodes near coords,
+  nodes near coords style={/pgf/number format/fixed, /pgf/number format/precision=1, /pgf/number format/fixed zerofill},
+  every node near coord/.append style={font=\tiny, rotate=90, anchor=west},
+  enlarge x limits=0.14
+]
+\addplot[fill=grpoblue!75, draw=grpoblue] coordinates {
+  (W$\ge$1500, 28.0) (W cap, 15.3) (C$<$300, 11.8) (D100 W trunc, 14.7) (D100 C$<$300, 12.5)
+};
+\addplot[fill=drgreen!75, draw=drgreen] coordinates {
+  (W$\ge$1500, 13.4) (W cap, 4.1) (C$<$300, 16.0) (D100 W trunc, 9.5) (D100 C$<$300, 15.9)
+};
+\legend{GRPO, Dr.\ GRPO}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.51\linewidth}
+\begin{tcolorbox}[colback=neutralgray,colframe=purduegold,boxrule=0.8pt,arc=2pt,left=7pt,right=7pt,top=5pt,bottom=5pt]
+\textbf{\footnotesize Key Empirical Takeaways}
+\scriptsize
+\begin{itemize}
+  \item \textbf{Dr.\ GRPO cuts long wrong traces:} In late \texttt{3e-6} training (updates 97--128), Dr.\ GRPO lowers wrong-trace mean length by \textbf{325 tokens} ($1{,}318.8 \to 993.9$) and reduces 3{,}000-token cap hits by \textbf{3.7$\times$} ($15.3\% \to 4.1\%$), with consistent drops at \texttt{5e-7} ($17.2\% \to 11.2\%$), \texttt{2e-6} ($8.2\% \to 7.4\%$), and Dev100 \texttt{1e-6} ($14.7\% \to 9.5\%$ truncated).
+  \item \textbf{Correct traces are \emph{not} lengthened:} Dr.\ GRPO yields slightly shorter correct means and higher $<300$-token shares than GRPO in both late \texttt{3e-6} training ($16.0\%$ vs.\ $11.8\%$) and all matched held-out cohorts (Dev100: $15.9\%$ vs.\ $12.5\%$; Dev300: $13.6\%$ vs.\ $11.1\%$; MATH-500: $16.8\%$ vs.\ $15.4\%$).
+  \item \textbf{Conciseness vs.\ accuracy trade-off:} Across matched 128-update runs on \texttt{Qwen2.5-Math-1.5B}, Dr.\ GRPO curbs runaway wrong outputs in training and sampled eval (with smaller greedy differences), while GRPO retains higher accuracy on Dev100 ($55.0\%$ vs.\ $52.6\%$), Dev300 ($75.0\%$ vs.\ $68.7\%$), and MATH-500 ($68.8\%$ vs.\ $67.8\%$).
+\end{itemize}
+\end{tcolorbox}
+\end{minipage}
+
+\vspace{2pt}
+\scriptsize\color{mutedtext}
+\textbf{References.}
+[1]~Z.~Shao \emph{et al.}, \emph{DeepSeekMath}, arXiv:2402.03300 (2024);\; [2]~Z.~Liu \emph{et al.}, \emph{Understanding R1-Zero-Like Training: A Critical Perspective}, arXiv:2503.20783 (2025).
+
+\end{document}

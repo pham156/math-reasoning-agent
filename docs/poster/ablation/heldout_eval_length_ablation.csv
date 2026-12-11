@@ -1,0 +1,15 @@
+cohort,method,learning_rate,updates,n_total,accuracy_pct,mean_tokens_all,n_correct,corr_mean_tokens,corr_median_tokens,corr_p25_tokens,corr_p75_tokens,corr_lt300_pct,corr_lt500_pct,corr_trunc_pct,n_wrong,wrong_mean_tokens,wrong_median_tokens,wrong_p25_tokens,wrong_p75_tokens,wrong_ge1500_pct,wrong_ge2500_pct,wrong_trunc_pct,length_source
+Dev100_sampled_T1,Base (No RL),n/a,0,800,29.4,1064.7,235,661.0,538,390,745,11.1,45.5,1.7,565,1232.6,889,432,1889,31.9,19.5,14.3,logged_generated_tokens
+Dev100_sampled_T1,GRPO,1e-6,128,800,55.0,893.5,440,575.7,508,367,684,12.5,48.4,0.7,360,1282.0,940,555,1833,29.2,18.3,14.7,logged_generated_tokens
+Dev100_sampled_T1,Dr. GRPO,1e-6,128,800,52.6,840.3,421,573.4,503,355,695,15.9,49.6,0.2,379,1136.7,842,544,1429,24.8,12.7,9.5,logged_generated_tokens
+Dev300_greedy,Base (No RL),n/a,0,300,45.0,1440.1,135,639.9,544,398,794,11.1,43.0,0.7,165,2094.8,3000,895,3000,61.2,57.6,57.0,logged_generated_tokens
+Dev300_greedy,GRPO,1e-6,128,300,72.3,690.2,217,577.8,510,375,707,12.4,47.9,0.0,83,984.2,731,549,1044,15.7,9.6,8.4,logged_generated_tokens
+Dev300_greedy,Dr. GRPO,1e-6,128,300,68.3,686.5,205,561.1,497,367,688,14.1,50.7,0.0,95,957.3,773,571,1070,14.7,4.2,4.2,logged_generated_tokens
+Dev300_greedy,GRPO,3e-6,128,300,75.0,721.8,225,585.3,505,379,686,11.1,49.8,0.4,75,1131.4,826,624,1367,17.3,10.7,10.7,logged_generated_tokens
+Dev300_greedy,Dr. GRPO,3e-6,128,300,68.7,708.6,206,549.1,470,374,658,13.6,54.9,0.0,94,1058.2,818,534,1138,21.3,9.6,8.5,logged_generated_tokens
+MATH500_greedy,Base (No RL),n/a,0,500,34.8,1664.6,174,686.2,546,406,765,5.2,41.4,4.0,326,2186.8,3000,947,3000,66.6,62.3,62.0,logged_generated_tokens
+MATH500_greedy,GRPO,1e-6,128,500,67.4,662.7,337,528.8,477,343,663,14.5,54.9,0.0,163,939.6,684,450,1157,14.7,7.4,7.4,logged_generated_tokens
+MATH500_greedy,Dr. GRPO,1e-6,128,500,65.2,646.1,326,517.8,456,336,614,16.3,58.0,0.0,174,886.5,676,468,1056,12.6,5.2,5.2,logged_generated_tokens
+MATH500_greedy,GRPO,3e-6,128,500,68.8,665.2,344,546.9,484,343,664,15.4,53.8,0.3,156,925.9,682,421,1076,14.1,8.3,8.3,logged_generated_tokens
+MATH500_greedy,Dr. GRPO,3e-6,128,500,67.8,670.4,339,519.7,478,348,648,16.8,54.0,0.0,161,987.8,717,435,1153,16.8,9.3,8.1,logged_generated_tokens
+MATH500_greedy,GRPO,3e-6,512,500,70.4,626.1,352,457.0,388,302,552,23.9,67.6,0.0,148,1028.3,706,418,1245,18.2,13.5,13.5,logged_generated_tokens

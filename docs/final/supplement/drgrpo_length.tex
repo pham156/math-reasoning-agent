@@ -1,0 +1,40 @@
+\begin{table*}[t]
+\centering
+\caption{Training rollouts in the last-quarter window (updates 97--128, $n=512$ completions per arm) for matched GRPO and Dr.~GRPO runs ($G=4$, 512 MATH Levels 3--5 training problems, 128 total updates). Lengths are completion tokens; cap counts completions $\ge 2995$ tokens.}
+\label{tab:train_lastq}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Run (Last Quarter) & Acc & Correct mean / med & Correct $<$300 / $<$500 & Wrong mean / med & Wrong $\ge$1500 / $\ge$2500 / cap ($\ge$2995) \\
+\midrule
+GRPO \texttt{5e-7}     & 32.8\% & 657.1 / 550 & 12.5\% / 44.6\% & 1,313.2 / 1,046 & 35.8\% / 20.6\% / 17.2\% \\
+Dr.\ GRPO \texttt{5e-7} & 34.0\% & 667.0 / 508 & 13.2\% / 46.6\% & 1,189.9 / 932   & 29.0\% / 16.0\% / 11.2\% \\
+GRPO \texttt{2e-6}     & 57.2\% & 547.7 / 487 & 14.7\% / 53.2\% & 1,127.4 / 892   & 21.9\% / 10.5\% / 8.2\% \\
+Dr.\ GRPO \texttt{2e-6} & 54.9\% & 556.4 / 490 & 13.2\% / 51.6\% & 1,091.1 / 878   & 19.9\% / 9.1\% / 7.4\% \\
+GRPO \texttt{3e-6}     & 63.1\% & 577.8 / 505 & 11.8\% / 49.2\% & \textbf{1,318.8} / 979 & 28.0\% / 18.5\% / 15.3\% \\
+Dr.\ GRPO \texttt{3e-6} & 62.1\% & 532.9 / 472 & 16.0\% / 54.4\% & \textbf{993.9} / 840   & \textbf{13.4\% / 5.7\% / 4.1\%} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Held-out trace-length ablation across Dev100 sampled ($T=1.0$, $n=800$), Dev300 greedy ($n=300$), and MATH-500 greedy ($n=500$) at 128 updates, comparing GRPO and Dr.~GRPO against the unchanged base.}
+\label{tab:evals_length}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Eval Cohort & Acc & Correct mean / med & Correct $<$300 / $<$500 & Wrong mean / med & Wrong $\ge$1500 / $\ge$2500 / trunc \\
+\midrule
+Base Dev100 sampled ($n=800$)      & 29.4\% & 661.0 / 538 & 11.1\% / 45.5\% & 1,232.6 / 889 & 31.9\% / 19.5\% / 14.3\% \\
+GRPO \texttt{1e-6} Dev100 sampled  & 55.0\% & 575.7 / 508 & 12.5\% / 48.4\% & 1,282.0 / 940 & 29.2\% / 18.3\% / 14.7\% \\
+Dr.\ GRPO \texttt{1e-6} Dev100 sampled & 52.6\% & 573.4 / 503 & 15.9\% / 49.6\% & 1,136.7 / 842 & 24.8\% / 12.7\% / 9.5\% \\
+GRPO \texttt{3e-6} Dev300 greedy   & 75.0\% & 585.3 / 505 & 11.1\% / 49.8\% & 1,131.4 / 826 & 17.3\% / 10.7\% / 10.7\% \\
+Dr.\ GRPO \texttt{3e-6} Dev300 greedy & 68.7\% & 549.1 / 470 & 13.6\% / 54.9\% & 1,058.2 / 818 & 21.3\% / 9.6\% / 8.5\% \\
+GRPO \texttt{3e-6} MATH-500 (step 128) & 68.8\% & 546.9 / 484 & 15.4\% / 53.8\% & 925.9 / 682 & 14.1\% / 8.3\% / 8.3\% \\
+Dr.\ GRPO \texttt{3e-6} MATH-500 (step 128) & 67.8\% & 519.7 / 478 & 16.8\% / 54.0\% & 987.8 / 717 & 16.8\% / 9.3\% / 8.1\% \\
+\bottomrule
+\end{tabular}
+\end{table*}
