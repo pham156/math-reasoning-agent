@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\centering
+\caption{Other objectives minus GRPO at LR $10^{-6}$ and 128 updates, in percentage points with paired 95\% bootstrap intervals over problems (historical grader; strict grading keeps the same signs and moves each estimate by at most 1.0 point). The last row is the share of four-response training groups with identical rewards, which carry no group-relative signal; GRPO's share is 39.5\%.}
+\label{tab:objectives}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrr}
+\toprule
+ & Dr.~GRPO & DAPO & GSPO\\
+\midrule
+Dev300 & $-4.0$ [$-7.3$, $-0.7$] & $-2.7$ [$-6.0$, $+0.7$] & $-2.0$ [$-5.0$, $+1.0$]\\
+MATH-500 & $-2.2$ [$-4.6$, $+0.2$] & $-3.0$ [$-5.4$, $-0.6$] & $-2.4$ [$-4.8$, $0.0$]\\
+GSM8K-100 & $+2.0$ [$-2.0$, $+6.0$] & $+1.0$ [$-2.0$, $+4.0$] & $+3.0$ [$-1.0$, $+8.0$]\\
+Zero-variance groups (\%) & 41.6 & 38.5 & 38.9\\
+\bottomrule
+\end{tabular}
+\end{table*}

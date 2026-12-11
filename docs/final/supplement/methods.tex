@@ -1,17 +1,26 @@
 \begin{table*}[t]
 \centering
-\caption{Matched GRPO/Dr.~GRPO comparison with no-RL and original SFT controls. Greedy accuracy (\%); sampled metrics use 100 fixed problems and eight responses. RL: LR $10^{-6}$, 128 updates. The original SFT control (one epoch, LR $10^{-5}$) received external greedy evaluation only; its sampled metrics were not evaluated. MATH tokens are mean greedy completion length.}
+\caption{Main comparison, greedy accuracy (\%). GRPO variants at LR $10^{-6}$ (128 updates) and tuned GRPO/Dr.~GRPO at LR $3\cdot10^{-6}$ (128 and 512 updates). SFT and RFT are full-parameter, three passes at LR $5\cdot10^{-6}$ (original SFT: one pass, LR $10^{-5}$). Sampled metrics use 100 development problems and eight responses at $T=1$. AIME-60 pools 2025 and 2026. A dash means not evaluated. MATH tokens are mean greedy completion length and MATH trunc.\ counts of 500 responses that reach the 3000-token cap.}
 \label{tab:methods}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{lrrrrrr}
+\begin{tabular}{lrrrrrrrr}
 \toprule
-Method & Dev300 & MATH-500 & GSM8K-100 & Sampled@1 & Pass@8 & MATH tokens\\
+Method & Dev300 & MATH-500 & GSM8K-100 & AIME-60 & Sampled@1 & Pass@8 & MATH tokens & MATH trunc.\\
 \midrule
-No RL & 45.0 & 34.8 & 38.0 & 29.38 & 79.0 & 1665\\
-Original SFT & 40.3 & 47.8 & 70.0 & --- & --- & 876\\
-GRPO & 72.3 & 67.4 & 73.0 & 55.00 & 89.0 & 663\\
-Dr.~GRPO & 68.3 & 65.2 & 75.0 & 52.62 & 90.0 & 646\\
+No RL & 45.0 & 34.8 & 38.0 & 3.3 & 29.38 & 79.0 & 1665 & 209\\
+SFT, human solutions (original) & 40.3 & 47.8 & 70.0 & 1.7 & --- & --- & 876 & 121\\
+SFT, human solutions (3 passes) & 43.7 & 46.2 & 70.0 & 0.0 & --- & --- & 2207 & 353\\
+RFT, own verified answers (3 passes) & 70.7 & 61.8 & 72.0 & 8.3 & --- & --- & 2733 & 434\\
+\midrule
+GRPO, LR $10^{-6}$ & 72.3 & 67.4 & 73.0 & --- & 55.00 & 89.0 & 663 & 12\\
+Dr.~GRPO, LR $10^{-6}$ & 68.3 & 65.2 & 75.0 & --- & 52.62 & 90.0 & 646 & 9\\
+DAPO, LR $10^{-6}$ & 69.7 & 64.4 & 74.0 & --- & 52.62 & 87.0 & 657 & 11\\
+GSPO, LR $10^{-6}$ & 70.3 & 65.0 & 76.0 & --- & 48.25 & 86.0 & 728 & 24\\
+\midrule
+GRPO, LR $3\cdot10^{-6}$, 128 updates & 75.0 & 68.8 & 74.0 & 5.0 & 65.50 & 91.0 & 665 & 14\\
+Dr.~GRPO, LR $3\cdot10^{-6}$, 128 updates & 68.7 & 67.8 & 80.0 & 5.0 & --- & --- & 670 & 13\\
+GRPO, LR $3\cdot10^{-6}$, 512 updates & 69.0 & 70.4 & 85.0 & 6.7 & 73.25 & 90.0 & 626 & 20\\
 \bottomrule
 \end{tabular}
 \end{table*}

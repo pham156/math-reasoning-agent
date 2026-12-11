@@ -11,10 +11,10 @@ from scripts.paper.plot_midterm import trailing_mean, training_points
 from src.evaluation.plot_grpo_extension import training_curve, matched_greedy
 
 
-LABELS = {"baseline": "No RL", "sft": "SFT", "grpo": "GRPO", "dr_grpo": "Dr.~GRPO"}
+LABELS = {"baseline": "No RL", "sft": "SFT", "grpo": "GRPO", "dr_grpo": "Dr.~GRPO", "dapo_style": "DAPO", "gspo": "GSPO"}
 PUBLICATION_METHODS = ("grpo", "dr_grpo")
 PUBLICATION_REFERENCE_SEED = 0
-REPORT_FIGURES = ("method_dynamics", "extended_training")
+REPORT_FIGURES = ("method_dynamics", "extended_training", "training_budget", "case_matrix", "token_comparison", "paired_intervals", "ablations", "transfer", "inference_studies", "reliability")
 
 
 def initial_training_points(history, metric):
@@ -266,7 +266,7 @@ def plot(data, study, destination):
                          "axes.spines.top": False, "axes.spines.right": False, "pdf.fonttype": 42,
                          "savefig.dpi": 220, "xtick.labelsize": 7, "ytick.labelsize": 7})
     figure, axes = plt.subplots(2, 2, figsize=(7.16, 4.3), constrained_layout=True)
-    styles = {"grpo": ("#0072B2", "-"), "dr_grpo": ("#D55E00", "--")}
+    styles = {"grpo": ("#0072B2", "-"), "dr_grpo": ("#D55E00", "--"), "dapo_style": ("#009E73", "-."), "gspo": ("#CC79A7", ":")}
     specifications = (("reward", "Training correctness", 4), ("loss", "Policy surrogate loss", 8),
                       ("entropy", "Token entropy", 8), ("completions/mean_length", "Response length", 4))
     for name, (color, style) in styles.items():
@@ -360,7 +360,7 @@ def main():
         "latest_benchmarks_complete": data["latest"] is not None, "inference_ablations_complete": inference is not None,
         "followup_complete_conditions": len(followup["completed"]), "followup_excluded_conditions": followup["excluded_conditions"],
         "publication_methods": list(PUBLICATION_METHODS), "publication_reference_seed": PUBLICATION_REFERENCE_SEED,
-        "publication_figures": list(REPORT_FIGURES), "hyperparameter_presentation": "tables only",
+        "publication_figures": list(REPORT_FIGURES), "hyperparameter_presentation": "figures",
         "scope": "Focused GRPO/Dr.GRPO publication; baseline/SFT controls. Historical studies preserved outside this presentation; one fixed reference run per ablation, no cross-run averaging."}, indent=2) + "\n")
     plot(data, study, figures)
     print(f"Prepared {len(tables) + bool(data['latest'])} verified tables, 2 dense training figures and provenance in {destination}")

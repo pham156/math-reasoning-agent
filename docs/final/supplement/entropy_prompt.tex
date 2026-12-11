@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\caption{Answer entropy (nats, normalized final answers) at three temperatures and greedy accuracy (\%) under three system-instruction wordings, on the same 100 development questions.}
+\label{tab:entropy_prompt}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{Answer entropy at $T$} & \multicolumn{3}{c}{Wording}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Checkpoint & 0.4 & 0.7 & 1.0 & Original & Reworded & Concise\\
+\midrule
+No RL & 1.226 & 1.420 & 1.698 & 50.0 & 40.0 & 32.0\\
+128 & 0.521 & 0.632 & 0.797 & 79.0 & 74.0 & 76.0\\
+256 & 0.477 & 0.563 & 0.740 & 78.0 & 72.0 & 78.0\\
+512 & 0.466 & 0.510 & 0.562 & 74.0 & 80.0 & 77.0\\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,30 @@
+\begin{table*}[t]
+\centering
+\caption{The 17 selected development problems (saved greedy outputs; model-written code and ``output'' blocks were never executed). A problem can show more than one pattern. The table shows which kinds of change occur, not how often. Disjoint from the 512 training problems.}
+\label{tab:cases}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rp{0.30\textwidth}p{0.15\textwidth}p{0.42\textwidth}}
+\toprule
+\# & Problem & Pattern & Observed change\\
+\midrule
+1 & Minimum of $x^2-10x+24$ & Completion & Base solves a different problem and repeats a marker to the cap; RL, SFT and RFT answer 5.\\
+2 & Three-digit multiples of 11 and 5 & Completion & Base states the correct 17 in a sentence the extractor rejects; the RL ``fix'' is extraction.\\
+3 & Simplify $(\sqrt2-1)^{1-\sqrt3}/(\sqrt2+1)^{1+\sqrt3}$ & Strategy & Rewriting exponents over a common base corrects the exponent manipulation.\\
+4 & Range of $x/(x^2-x+1)$ & Local error & Right range strategy, then a negative root evaluated as positive.\\
+5 & $n\equiv-3737 \pmod 8$ & Code output & Correct code logic followed by a contradictory claimed output.\\
+6 & $f(-2)$ from $3f(1/x)+2f(x)/x=x^2$ & Local error, code output & Right system solved incorrectly; a lost coefficient; RFT derives it.\\
+7 & Distance via the origin from $(-4,5)$ to $(5,-4)$ & Completion, exactness & SFT keeps the exact radical; RL rounds to 12.81 and loses credit.\\
+8 & Digit packages for apartments 100--125, 200--225 & Invalid trace & RFT reaches 52 through impossible digit tallies.\\
+9 & Integer roots of a quartic (count the possibilities) & Persistent & A fourth integer root is assumed, not derived; unchanged by rate or length.\\
+10 & $k$ with $f^{-1}=f$ for $(2x+3)/(kx-2)$ & Persistent & A cancelled factor hides the exceptional value of $k$.\\
+11 & Median $AM$ of an isosceles triangle & Code output, invalid trace & All answers correct; verification snippets are wrong.\\
+12 & Three-digit numbers from $\{2,3,5,5,5,6,6\}$ & Strategy & Format-bonus run de-duplicates permutations with a set.\\
+13 & Smallest integer with 14 divisors & Invalid trace & Length penalty introduces an inadmissible divisor pattern.\\
+14 & $a+b+c$ after shifting $2x^2-x+7$ right four & Local error, code output & Tighter clipping turns a correct expansion into a wrong one.\\
+15 & $\arccos(\cos 7)$ & Local error, invalid trace & KL-regularized policy rejects a valid principal value by a false range check.\\
+16 & $p(1)$ for the common quadratic factor of two quartics & Strategy & Longer training eliminates the quartic term ($3F-G=14(x^2-2x+5)$); others hunt for roots.\\
+17 & One fork, spoon and knife from 18 pieces & Local error & Longer training keeps the setup but commits to $1/4$ instead of $9/34$.\\
+\bottomrule
+\end{tabular}
+\end{table*}

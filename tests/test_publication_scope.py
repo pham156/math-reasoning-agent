@@ -31,10 +31,10 @@ class PublicationScopeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             reference_reward_rows(runs + [runs[0]])
 
-    def test_manuscript_has_no_excluded_algorithms_or_sparse_figures(self):
+    def test_manuscript_has_no_seed_comparisons_or_sparse_figures(self):
         root = Path(__file__).resolve().parents[1]
         text = (root / "docs/final/main.tex").read_text()
-        self.assertNotRegex(text.lower(), r"dapo|gspo|seed[ -]?[01]|paired.seed")
+        self.assertNotRegex(text.lower(), r"seed[ -]?[01]|paired.seed")
         graphics = re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^{}]+)\}", text)
         self.assertEqual(set(graphics), {f"{name}.pdf" for name in REPORT_FIGURES})
         self.assertNotIn("generated/seeds.tex", text)
@@ -54,7 +54,7 @@ class PublicationScopeTests(unittest.TestCase):
             package(root)
             with ZipFile(root / "final_overleaf.zip") as archive:
                 self.assertEqual(set(archive.namelist()), {"main.tex", "generated/methods.tex",
-                    "figures/method_dynamics.pdf", "figures/extended_training.pdf"})
+                    "figures/method_dynamics.pdf", "figures/extended_training.pdf", "figures/training_budget.pdf", "figures/case_matrix.pdf", "figures/token_comparison.pdf", "figures/paired_intervals.pdf", "figures/ablations.pdf", "figures/transfer.pdf", "figures/inference_studies.pdf", "figures/reliability.pdf"})
 
 
 if __name__ == "__main__":

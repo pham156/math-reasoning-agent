@@ -11,7 +11,7 @@ def package(root):
     source = (root / "main.tex").read_text()
     figures = re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^{}]+)\}", source)
     if set(figures) != {f"{name}.pdf" for name in REPORT_FIGURES}:
-        raise ValueError("Manuscript must include only the two dense training figures")
+        raise ValueError("Manuscript must include only the registered dense figures")
     inputs = re.findall(r"\\input\{([^{}]+)\}", source)
     if any("seeds" in name for name in inputs):
         raise ValueError("Seed-comparison table is outside publication scope")
